@@ -5,6 +5,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Term extends Model
 {
@@ -56,4 +57,7 @@ class Term extends Model
     {
         return $this->belongsTo(\App\Models\User::class, 'updated_by');
     }
+
+
+    
 }

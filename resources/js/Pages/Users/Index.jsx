@@ -1,5 +1,5 @@
 
-import { Head, router } from '@inertiajs/react';
+import { Head, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 
 import AdminLayout from '@/Layouts/AdminLayout';
@@ -40,11 +40,15 @@ export default function Index({ users, filters = {} }) {
 
     const [activeTab, setActiveTab] = useState(null);
 
+
+    const { props } = usePage();
+    const t = props.translations; 
+
     const handleSearch = (e) => {
         e.preventDefault();
 
         router.get(
-            '/users',
+            '/admin/users',
             { search },
             {
                 preserveState: true,
@@ -58,7 +62,7 @@ export default function Index({ users, filters = {} }) {
         setSearch('');
 
         router.get(
-            '/users',
+            '/admin/users',
             {},
             {
                 preserveState: true,
@@ -162,8 +166,8 @@ export default function Index({ users, filters = {} }) {
     const userItems = users?.data ?? [];
 
     return (
-        <AdminLayout title="Пользователи">
-            <Head title="Пользователи" />
+        <AdminLayout title={t.user_management}>
+            <Head title={t.user_management_description} />
 
             <div className="space-y-6">
 
@@ -171,15 +175,15 @@ export default function Index({ users, filters = {} }) {
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <div className="mb-2 text-xs font-medium text-slate-400">
-                            Управление системой / Пользователи
+                            Управление системой / {t.users}
                         </div>
 
                         <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-                            Пользователи
+                           {t.users}
                         </h1>
 
                         <p className="mt-1 text-sm text-slate-500">
-                            Управление пользователями системы и их ролями.
+                            {t.user_management_description}
                         </p>
                     </div>
 
@@ -191,7 +195,7 @@ export default function Index({ users, filters = {} }) {
                             shadow-sm transition hover:bg-indigo-700"
                     >
                         <Plus size={18} />
-                        Добавить пользователя
+                        {t.add_user}
                     </button>
                 </div>
 
@@ -201,7 +205,7 @@ export default function Index({ users, filters = {} }) {
                         <div className="flex items-center justify-between">
                             <div>
                                 <p className="text-sm text-slate-500">
-                                    Всего пользователей
+                                    {t.total_users}
                                 </p>
 
                                 <p className="mt-2 text-2xl font-bold text-slate-900">
@@ -219,7 +223,7 @@ export default function Index({ users, filters = {} }) {
                         <div className="flex items-center justify-between">
                             <div>
                                 <p className="text-sm text-slate-500">
-                                    Администраторы
+                                    {t.administrators}
                                 </p>
 
                                 <p className="mt-2 text-2xl font-bold text-slate-900">
@@ -237,7 +241,7 @@ export default function Index({ users, filters = {} }) {
                         <div className="flex items-center justify-between">
                             <div>
                                 <p className="text-sm text-slate-500">
-                                    На текущей странице
+                                    {t.current_page}
                                 </p>
 
                                 <p className="mt-2 text-2xl font-bold text-slate-900">
@@ -283,7 +287,7 @@ export default function Index({ users, filters = {} }) {
                                 transition hover:bg-indigo-700"
                         >
                             <Search size={16} />
-                            Поиск
+                            {t.search}
                         </button>
 
                         <button
@@ -294,7 +298,7 @@ export default function Index({ users, filters = {} }) {
                                 text-slate-600 transition hover:bg-slate-50"
                         >
                             <RotateCcw size={15} />
-                            Сбросить
+                            {t.reset}
                         </button>
                     </form>
                 </div>
@@ -307,12 +311,12 @@ export default function Index({ users, filters = {} }) {
                             <Users size={19} className="text-slate-500" />
 
                             <h2 className="font-semibold text-slate-900">
-                                Список пользователей
+                                {t.user_list}
                             </h2>
                         </div>
 
                         <span className="text-sm text-slate-500">
-                            Всего: {users?.total ?? 0}
+                            {t.user_total_label}: {users?.total ?? 0}
                         </span>
                     </div>
 
@@ -321,11 +325,11 @@ export default function Index({ users, filters = {} }) {
                             <thead className="bg-slate-50/80 text-xs uppercase tracking-wide text-slate-500">
                                 <tr>
                                     <th className="px-5 py-4 font-semibold">#</th>
-                                    <th className="px-5 py-4 font-semibold">Пользователь</th>
-                                    <th className="px-5 py-4 font-semibold">Email</th>
-                                    <th className="px-5 py-4 font-semibold">Роль</th>
-                                    <th className="px-5 py-4 font-semibold">Дата регистрации</th>
-                                    <th className="px-5 py-4 text-right font-semibold">Действия</th>
+                                    <th className="px-5 py-4 font-semibold">{t.user_name_label}</th>
+                                    <th className="px-5 py-4 font-semibold">{t.user_email_label}</th>
+                                    <th className="px-5 py-4 font-semibold">{t.user_role_label}</th>
+                                    <th className="px-5 py-4 font-semibold">{t.user_registration_date}</th>
+                                    <th className="px-5 py-4 text-right font-semibold">{t.user_actions}</th>
                                 </tr>
                             </thead>
 
@@ -386,7 +390,7 @@ export default function Index({ users, filters = {} }) {
                                                     <button
                                                         type="button"
                                                         onClick={() => openUpdateModal(user, 'info')}
-                                                        title="Редактировать"
+                                                        title={t.edit}
                                                         className="inline-flex h-8 w-8 items-center
                                                             justify-center rounded-lg bg-indigo-50
                                                             text-indigo-600 transition hover:bg-indigo-100"
@@ -397,7 +401,7 @@ export default function Index({ users, filters = {} }) {
                                                     <button
                                                         type="button"
                                                         onClick={() => openUpdateModal(user, 'password')}
-                                                        title="Управление паролем"
+                                                        title={t.user_password_management}
                                                         className="inline-flex h-8 w-8 items-center
                                                             justify-center rounded-lg bg-amber-50
                                                             text-amber-600 transition hover:bg-amber-100"
@@ -408,7 +412,7 @@ export default function Index({ users, filters = {} }) {
                                                     <button
                                                         type="button"
                                                         onClick={() => openUpdateModal(user, 'role')}
-                                                        title="Управление ролями"
+                                                        title={t.user_role_management}
                                                         className="inline-flex h-8 w-8 items-center
                                                             justify-center rounded-lg bg-blue-50
                                                             text-blue-600 transition hover:bg-blue-100"
@@ -416,15 +420,13 @@ export default function Index({ users, filters = {} }) {
                                                         <UsersRound size={15} />
                                                     </button>
 
-                                                    
-
                                                    <button
                                                         type="button"
                                                         onClick={() =>user.status === 'blocked' ? unblockUser(user): blockUser(user)
                                                         }
                                                         title={user.status === 'blocked'
-                                                            ? 'Разблокировать пользователя'
-                                                            : 'Заблокировать пользователя'
+                                                            ? t.user_unblock
+                                                            : t.user_block
                                                         }
                                                         className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition ${
                                                             user.status === 'blocked'
@@ -442,7 +444,7 @@ export default function Index({ users, filters = {} }) {
                                                     <button
                                                         type="button"
                                                         onClick={() => handleDelete(user)}
-                                                        title="Удалить"
+                                                        title={t.delete}
                                                         className="inline-flex h-8 w-8 items-center
                                                             justify-center rounded-lg bg-red-50
                                                             text-red-600 transition hover:bg-red-100"
@@ -467,11 +469,11 @@ export default function Index({ users, filters = {} }) {
                                                 />
 
                                                 <p className="font-medium text-slate-600">
-                                                    Пользователи не найдены
+                                                    {t.users_not_found}
                                                 </p>
 
                                                 <p className="mt-1 text-sm text-slate-400">
-                                                    Измените параметры поиска или сбросьте фильтр.
+                                                    {t.users_empty_description}
                                                 </p>
                                             </div>
                                         </td>
@@ -487,9 +489,12 @@ export default function Index({ users, filters = {} }) {
                             border-t border-slate-100 px-5 py-4 sm:flex-row">
 
                             <p className="text-sm text-slate-500">
-                                Показано {users.from ?? 0}–{users.to ?? 0} из {users.total} пользователей
+                                {t('showing_users_range', {
+                                    from: users.from ?? 0,
+                                    to: users.to ?? 0,
+                                    total: users.total,
+                                })}
                             </p>
-
                             <div className="flex items-center gap-1">
                                 {users.links.map((link, index) => {
                                     const isPrevious = index === 0;
@@ -573,7 +578,7 @@ export default function Index({ users, filters = {} }) {
                         user={selectedUser}
                         onSucess={onSuccess} 
                         onError={onError} 
-                     />
+                    />
                 )}
 
                 {activeTab === 'role' && (

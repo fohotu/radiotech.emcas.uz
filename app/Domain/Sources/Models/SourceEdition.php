@@ -1,5 +1,5 @@
 <?php
-namespace App\Domains\Sources\Models;
+namespace App\Domain\Sources\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

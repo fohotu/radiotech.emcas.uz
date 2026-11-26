@@ -1,5 +1,5 @@
 
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router,usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 
 import {
@@ -14,7 +14,7 @@ import {
     Layers,
     X,
 } from 'lucide-react';
-
+import {swalConfirm,swalSuccess,swalError} from '@/Utils/swal';
 import CreateTechnologyForm from './CreateTechnologyForm';
 import UpdateTechnologyForm from './UpdateTechnologyForm';
 
@@ -30,7 +30,9 @@ export default function Index({
     selected_media_id,
 }) {
 
-    console.log(technologies);
+
+    const { props } = usePage();
+    const t = props.translations; 
 
     const [search, setSearch] = useState(filters.search ?? '');
     const [categoryId, setCategoryId] = useState(filters.category_id ?? '');
@@ -117,7 +119,7 @@ export default function Index({
     };
 
     // Delete technology
-    const deleteTechnology = (technology) => {
+    const deleteTechnology1 = (technology) => {
         if (!confirm(`Удалить технологию "${technology.name}"?`)) {
             return;
         }
@@ -125,6 +127,21 @@ export default function Index({
         router.delete(`/admin/technologies/${technology.id}`, {
             preserveScroll: true,
         });
+    };
+
+    const deleteTechnology = async (technology) => {
+            const confirmed = await swalConfirm(
+                'Удалить этот технологию?',
+                'Запись будет удалена безвозвратно.',
+            );
+    
+            if (!confirmed) return;
+    
+            router.delete(`/admin/technologies/${technology.id}`, {
+                preserveScroll: true,
+                onSuccess: () => swalSuccess('технология успешно удален'),
+                onError: () => swalError('Ошибка при удалении технологию'),
+            });
     };
 
     // Attach media to technology
@@ -159,8 +176,8 @@ export default function Index({
     const hasFilters = Boolean(search || categoryId || status);
 
     return (
-        <AdminLayout title="Технологии радиосвязи">
-            <Head title="Технологии радиосвязи" />
+        <AdminLayout title={t.radio_technologies}>
+            <Head title={t.radio_technologies} />
 
             <div className="mx-auto w-full max-w-[1600px] space-y-6">
 
@@ -168,17 +185,17 @@ export default function Index({
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
                         <div className="flex items-center gap-2 text-sm text-slate-400">
-                            <span>Справочник</span>
+                            <span>{t.breadcrumb}</span>
                             <span>/</span>
-                            <span className="text-indigo-600">Технологии</span>
+                            <span className="text-indigo-600">{t.technologies}</span>
                         </div>
 
                         <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
-                            Технологии радиосвязи
+                            {t.radio_technologies}
                         </h1>
 
                         <p className="mt-1 text-sm text-slate-500">
-                            Управление технологиями и их классификацией
+                            {t.manage_technologies}
                         </p>
                     </div>
 
@@ -188,7 +205,7 @@ export default function Index({
                         className="inline-flex items-center justify-center gap-2 rounded-lg border border-indigo-700/10 bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-indigo-700 hover:shadow-md active:translate-y-px focus:outline-none focus:ring-4 focus:ring-indigo-100"
                     >
                         <Plus size={18} />
-                        Добавить технологию
+                        {t.add_technology}
                     </button>
                 </div>
 
@@ -202,7 +219,7 @@ export default function Index({
 
                         <div>
                             <p className="text-sm text-slate-500">
-                                Всего технологий
+                               {t.total_technologies}
                             </p>
 
                             <p className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
@@ -218,7 +235,7 @@ export default function Index({
 
                         <div>
                             <p className="text-sm text-slate-500">
-                                Категории
+                                {t.all_categories}
                             </p>
 
                             <p className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
@@ -234,7 +251,7 @@ export default function Index({
 
                         <div>
                             <p className="text-sm text-slate-500">
-                                На текущей странице
+                                {t.current_page}
                             </p>
 
                             <p className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
@@ -249,11 +266,11 @@ export default function Index({
 
                     <div className="mb-4">
                         <h2 className="text-sm font-semibold text-slate-800">
-                            Поиск и фильтрация
+                            {t.search_and_filter}
                         </h2>
 
                         <p className="mt-1 text-xs text-slate-500">
-                            Найдите технологию по названию, категории или статусу
+                            {t.search_technology_description}
                         </p>
                     </div>
 
@@ -266,7 +283,7 @@ export default function Index({
                                     htmlFor="search"
                                     className="mb-1.5 block text-sm font-medium text-slate-700"
                                 >
-                                    Поиск
+                                    {t.search}
                                 </label>
 
                                 <div className="relative">
@@ -292,7 +309,7 @@ export default function Index({
                                     htmlFor="category_id"
                                     className="mb-1.5 block text-sm font-medium text-slate-700"
                                 >
-                                    Категория
+                                    {t.category}
                                 </label>
 
                                 <select
@@ -301,7 +318,7 @@ export default function Index({
                                     onChange={(e) => setCategoryId(e.target.value)}
                                     className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition-all hover:border-slate-300 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-50"
                                 >
-                                    <option value="">Все категории</option>
+                                    <option value="">{t.all_categories}</option>
 
                                     {categories.map((category) => (
                                         <option
@@ -320,7 +337,7 @@ export default function Index({
                                     htmlFor="status"
                                     className="mb-1.5 block text-sm font-medium text-slate-700"
                                 >
-                                    Статус
+                                    {t.status}
                                 </label>
 
                                 <select
@@ -329,10 +346,10 @@ export default function Index({
                                     onChange={(e) => setStatus(e.target.value)}
                                     className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition-all hover:border-slate-300 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-50"
                                 >
-                                    <option value="">Все статусы</option>
-                                    <option value="draft">Черновик</option>
-                                    <option value="published">Опубликовано</option>
-                                    <option value="archived">В архиве</option>
+                                    <option value="">{t.all_statuses}</option>
+                                    <option value="draft">{t.status_draft}</option>
+                                    <option value="published">{t.status_published}</option>
+                                    <option value="archived">{t.status_archived}</option>
                                 </select>
                             </div>
                         </div>
@@ -346,7 +363,7 @@ export default function Index({
                                     className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
                                 >
                                     <X size={16} />
-                                    Сбросить
+                                    {t.reset}
                                 </button>
                             )}
 
@@ -355,7 +372,7 @@ export default function Index({
                                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-700 active:translate-y-px"
                             >
                                 <Search size={16} />
-                                Найти
+                                {t.search}
                             </button>
                         </div>
                     </form>
@@ -368,17 +385,17 @@ export default function Index({
                     <div className="flex flex-col justify-between gap-2 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-center sm:px-6">
                         <div>
                             <h2 className="text-base font-bold text-slate-900">
-                                Список технологий
+                                {t.technology_list}
                             </h2>
 
                             <p className="mt-1 text-sm text-slate-500">
-                                Зарегистрированные технологии радиосвязи
+                                {t.registered_technologies}
                             </p>
                         </div>
 
                         <span className="inline-flex w-fit items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-sm font-medium text-slate-600 ring-1 ring-inset ring-slate-200">
                             <span className="size-2 rounded-full bg-indigo-500" />
-                            {technologies?.total ?? 0} записей
+                            {technologies?.total ?? 0} {t.records}
                         </span>
                     </div>
 
@@ -390,16 +407,16 @@ export default function Index({
                                     <thead>
                                         <tr className="border-b border-slate-100 bg-slate-50/60">
                                             <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                                                Технология
+                                                {t.technology}
                                             </th>
                                             <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                                                Категория
+                                                {t.category}
                                             </th>
                                             <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                                                Статус
+                                                {t.status}
                                             </th>
                                             <th className="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wider text-slate-400">
-                                                Действия
+                                                {t.actions}
                                             </th>
                                         </tr>
                                     </thead>
@@ -487,11 +504,11 @@ export default function Index({
                                 <div className="flex flex-col justify-between gap-4 border-t border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
 
                                     <p className="text-sm text-slate-500">
-                                        Показано{' '}
+                                        {t.showing}{' '}
                                         <span className="font-semibold text-slate-700">
                                             {technologies?.from ?? 0}–{technologies?.to ?? 0}
                                         </span>
-                                        {' '}из{' '}
+                                        {' '}{t.of}{' '}
                                         <span className="font-semibold text-slate-700">
                                             {technologies?.total ?? 0}
                                         </span>
@@ -542,12 +559,11 @@ export default function Index({
                             </div>
 
                             <h3 className="mt-5 text-base font-semibold text-slate-800">
-                                Технологии не найдены
+                                {t.technologies_not_found}
                             </h3>
 
                             <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500">
-                                По заданным параметрам ничего не найдено.
-                                Попробуйте изменить фильтры или добавьте новую технологию.
+                               {t.technologies_empty_description}
                             </p>
 
                             {hasFilters && (
@@ -556,7 +572,7 @@ export default function Index({
                                     onClick={resetFilters}
                                     className="mt-5 text-sm font-semibold text-indigo-600 transition hover:text-indigo-700"
                                 >
-                                    Сбросить фильтры
+                                    {t.reset}
                                 </button>
                             )}
                         </div>

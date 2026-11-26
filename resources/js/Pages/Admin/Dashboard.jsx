@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Link } from '@inertiajs/react';
+import { Link,usePage } from '@inertiajs/react';
 import {
     BookOpen, Cpu, Users, Eye, TrendingUp,
     Plus, ArrowUpRight, Clock3, FileText,
@@ -11,6 +11,7 @@ import AdminLayout from '@/Layouts/AdminLayout';
 
 const number = (value) =>
     new Intl.NumberFormat('ru-RU').format(value ?? 0);
+
 
 function StatCard({ title, value, change, note, icon: Icon }) {
     return (
@@ -116,7 +117,6 @@ function ProgressRow({ label, value, total, color }) {
                     {number(value)} ({percent}%)
                 </span>
             </div>
-
             <div className="h-2 overflow-hidden rounded-full bg-slate-100">
                 <div
                     className={`h-full rounded-full ${color}`}
@@ -135,6 +135,11 @@ export default function Dashboard({
     popularTerms = [],
     recentActivity = [],
 }) {
+
+
+    const { url, props } = usePage();
+    const t = props.translations;
+
     const chartData = visits.length ? visits : [
         { label: '15 окт', value: 180 },
         { label: '19 окт', value: 240 },
@@ -208,7 +213,7 @@ export default function Dashboard({
 
     return (
         <AdminLayout
-            title="Главная панель"
+            title={t.dashboard_title}
             termCount={stats.terms ?? 1248}
         >
             <div className="space-y-7">
@@ -216,12 +221,12 @@ export default function Dashboard({
                 {/* WELCOME */}
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                     <div>
-                        <p className="text-sm text-slate-500">Обзор системы</p>
+                        <p className="text-sm text-slate-500">{t.system_overview}</p>
                         <h2 className="mt-1 text-2xl font-bold text-slate-900">
-                            Добро пожаловать!
+                           {t.welcome}
                         </h2>
                         <p className="mt-1 text-sm text-slate-500">
-                            Общая информация о состоянии системы терминов и определений.
+                            {t.dashboard_description}
                         </p>
                     </div>
 
@@ -230,7 +235,7 @@ export default function Dashboard({
                         className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
                     >
                         <Plus size={17} />
-                        Добавить термин
+                        {t.add_term}
                     </Link>
                 </div>
 
@@ -246,10 +251,10 @@ export default function Dashboard({
 
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
                         <h3 className="font-semibold text-slate-900">
-                            Статистика посещений
+                           {t.visits_statistics}
                         </h3>
                         <p className="mt-1 text-xs text-slate-400">
-                            Динамика посещаемости системы
+                            {t.visits_dynamics}
                         </p>
 
                         <p className="mt-5 text-3xl font-bold text-slate-900">
@@ -263,10 +268,10 @@ export default function Dashboard({
                         <div className="flex items-center justify-between">
                             <div>
                                 <h3 className="font-semibold text-slate-900">
-                                    Термины по языкам
+                                    {t.terms_by_language}
                                 </h3>
                                 <p className="mt-1 text-xs text-slate-400">
-                                    Заполненность переводов
+                                    {t.translation_completeness}
                                 </p>
                             </div>
                             <Languages className="text-indigo-500" size={20} />
@@ -284,7 +289,7 @@ export default function Dashboard({
                                         {number(stats.translations ?? totalTranslations)}
                                     </span>
                                     <span className="text-[11px] text-slate-400">
-                                        переводов
+                                        {t.translations}
                                     </span>
                                 </div>
                             </div>
@@ -311,10 +316,10 @@ export default function Dashboard({
                         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
                             <div>
                                 <h3 className="font-semibold text-slate-900">
-                                    Последние термины
+                                    {t.latest_terms}
                                 </h3>
                                 <p className="mt-1 text-xs text-slate-400">
-                                    Недавно добавленные записи
+                                    {t.recently_added_records}
                                 </p>
                             </div>
 
@@ -322,7 +327,7 @@ export default function Dashboard({
                                 href="/admin/terms"
                                 className="text-xs font-semibold text-indigo-600"
                             >
-                                Все термины <ArrowUpRight size={13} className="inline" />
+                                {t.all_terms} <ArrowUpRight size={13} className="inline" />
                             </Link>
                         </div>
 
@@ -330,11 +335,11 @@ export default function Dashboard({
                             <table className="w-full min-w-[650px] text-left text-sm">
                                 <thead className="bg-slate-50 text-xs text-slate-400">
                                     <tr>
-                                        <th className="px-5 py-3">Термин</th>
-                                        <th className="px-5 py-3">Категория</th>
-                                        <th className="px-5 py-3">Языки</th>
-                                        <th className="px-5 py-3">Статус</th>
-                                        <th className="px-5 py-3">Дата</th>
+                                        <th className="px-5 py-3">{t.term}</th>
+                                        <th className="px-5 py-3">{t.category}</th>
+                                        <th className="px-5 py-3">{t.languages}</th>
+                                        <th className="px-5 py-3">{t.status}</th>
+                                        <th className="px-5 py-3">{t.date}</th>
                                     </tr>
                                 </thead>
 
@@ -368,10 +373,10 @@ export default function Dashboard({
                         <div className="flex items-center justify-between">
                             <div>
                                 <h3 className="font-semibold text-slate-900">
-                                    Состояние словаря
+                                    {t.dictionary_status}
                                 </h3>
                                 <p className="mt-1 text-xs text-slate-400">
-                                    Публикация и проверка
+                                    {t.publication_and_review}
                                 </p>
                             </div>
                             <FileText className="text-indigo-500" size={20} />
@@ -402,11 +407,11 @@ export default function Dashboard({
                             <div className="flex gap-2 text-amber-800">
                                 <CircleAlert size={16} />
                                 <p className="text-xs font-semibold">
-                                    Требуют внимания
+                                    {t.need_attention}
                                 </p>
                             </div>
                             <p className="mt-1 pl-6 text-xs text-amber-700">
-                                {stats.incompleteTranslations ?? 24} терминов имеют неполный набор переводов.
+                                {stats.incompleteTranslations ?? 24} {t.incomplete_terms}.
                             </p>
                         </div>
                     </div>
@@ -417,10 +422,10 @@ export default function Dashboard({
 
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                         <h3 className="font-semibold text-slate-900">
-                            Популярные термины
+                            {t.popular_terms}
                         </h3>
                         <p className="mt-1 text-xs text-slate-400">
-                            По количеству просмотров
+                            {t.by_number_of_views}
                         </p>
 
                         <div className="mt-4 space-y-3">
@@ -438,7 +443,7 @@ export default function Dashboard({
                                         {term.title}
                                     </span>
                                     <span className="text-xs text-slate-400">
-                                        {number(term.views)} просмотров
+                                        {number(term.views)} {t.views}
                                     </span>
                                 </div>
                             ))}
@@ -447,17 +452,17 @@ export default function Dashboard({
 
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                         <h3 className="font-semibold text-slate-900">
-                            Последние действия
+                            {t.recent_activity}
                         </h3>
                         <p className="mt-1 text-xs text-slate-400">
-                            Активность в административной панели
+                            {t.admin_panel_activity}
                         </p>
 
                         <div className="mt-4 space-y-4">
                             {(recentActivity.length ? recentActivity : [
-                                { id: 1, text: 'Добавлен новый термин', detail: 'Radio frequency', time: '10 минут назад' },
-                                { id: 2, text: 'Обновлён перевод', detail: 'Spectrum management · UZ', time: '35 минут назад' },
-                                { id: 3, text: 'Опубликован термин', detail: 'Frequency allocation', time: '2 часа назад' },
+                                { id: 1, text: t.activity_term_added, detail: 'Radio frequency', time: '10 минут назад' },
+                                { id: 2, text: t.activity_translation_updated, detail: 'Spectrum management · UZ', time: '35 минут назад' },
+                                { id: 3, text: t.activity_term_published, detail: 'Frequency allocation', time: '2 часа назад' },
                             ]).map(item => (
                                 <div key={item.id} className="flex gap-3">
                                     <div className="rounded-lg bg-indigo-50 p-2 text-indigo-600">
@@ -479,7 +484,7 @@ export default function Dashboard({
                 </section>
 
                 <footer className="pb-3 pt-1 text-center text-xs text-slate-400">
-                    Terminology Management System · Панель управления
+                   {t.footer_title}
                 </footer>
 
             </div>

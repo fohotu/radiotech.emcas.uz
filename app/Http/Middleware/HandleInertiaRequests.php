@@ -35,9 +35,18 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+
+        $language = $request->user()?->language ?? 'uz';
+        app()->setLocale($language);
+
         return [
             ...parent::share($request),
-            //
+             'auth' => [
+                'user' => $request->user(),
+            ],
+          //'main_menu' => fn () => app(MenuService::class)->treeView(),
+            'csrf_token' => $request->session()->token(),
+            'translations' => fn () => trans('messages'),
         ];
     }
 }

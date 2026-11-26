@@ -1,0 +1,213 @@
+<?php
+return [
+    'app_name' => 'TERMINOLOGY',
+    'app_subtitle' => 'BOSHQARUV TIZIMI',
+    'workspace' => 'Ish maydoni',
+    'dictionary' => "Ko'p tilli lug'at",
+    'dictionary_description' => "Atamalar va tarjimalarni bir joyda boshqaring.",
+    'add_term' => "Atama qo'shish",
+
+    'dashboard' => 'Bosh sahifa',
+    'terms' => "Atamalar va ta'riflar",
+    'technologies' => 'Texnologiyalar',
+    'users' => 'Foydalanuvchilar',
+    'statistics' => 'Statistika',
+    'settings' => 'Sozlamalar',
+
+    'search' => 'Qidirish...',
+    'notifications' => 'Bildirishnomalar',
+    'system_access' => 'Tizimga kirish',
+
+    'save' => 'Saqlash',
+    'cancel' => 'Bekor qilish',
+    'delete' => "O'chirish",
+    'edit' => 'Tahrirlash',
+    'create' => 'Yaratish',
+    'loading' => 'Yuklanmoqda...',
+    'actions' => 'Amallar',
+    'status' => 'Holat',
+    'language' => 'Til',
+
+    //
+     'page_title' => "Atamalar va ta'riflar",
+    'breadcrumb' => "Ma'lumotnoma",
+    'breadcrumb_terms' => 'Atamalar',
+
+    'description' => "Atamalar ma'lumotnomasi va tarjimalarini boshqarish",
+
+    'add' => "Atama qo'shish",
+    'edit' => 'Atamani tahrirlash',
+
+    'total_terms' => 'Jami atamalar',
+    'published' => 'Chop etilgan',
+    'drafts' => 'Qoralamalar',
+
+    'list_title' => "Atamalar ro'yxati",
+    'list_description' => "Atamalar ma'lumotnomasidagi barcha atamalar",
+    'records' => 'ta yozuv',
+
+    'search_placeholder' => "Atama nomi bo'yicha qidirish...",
+    'search' => 'Qidirish',
+    'reset' => 'Tozalash',
+
+    'all_statuses' => 'Barcha holatlar',
+    'status_draft' => 'Qoralama',
+    'status_published' => 'Chop etilgan',
+    'status_archived' => 'Arxivda',
+
+    'column_term' => 'Atama',
+    'column_status' => 'Holat',
+    'column_views' => "Ko'rishlar",
+    'column_created_at' => 'Yaratilgan sana',
+    'column_actions' => 'Amallar',
+
+    'without_title' => 'Nomsiz',
+
+    'view' => "Ko'rish",
+    'delete' => "O'chirish",
+
+    'showing' => "Ko'rsatilmoqda",
+    'of' => 'jami',
+
+    'empty_title' => 'Atamalar topilmadi',
+    'empty_description' => "Berilgan parametrlar bo'yicha hech narsa topilmadi. Qidiruv so'rovini o'zgartiring yoki yangi atama qo'shing.",
+
+    'confirm_delete' => "Ushbu atamani o'chirmoqchimisiz?",
+    'confirm_delete_description' => "Yozuv butunlay o'chirib tashlanadi.",
+
+    'delete_success' => "Atama muvaffaqiyatli o'chirildi",
+    'delete_error' => "Atamani o'chirishda xatolik yuz berdi",
+
+
+    'language_change_error' => 'Tilni o‘zgartirishda xatolik',
+    'close_menu' => 'Menyuni yopish',
+    'workspace' => 'Ish maydoni',
+    'multilingual_dictionary' => 'Ko‘p tilli lug‘at',
+    'manage_terms_and_translations' => 'Atamalar va tarjimalarni bir joyda boshqaring.',
+    'add_term' => 'Atama qo‘shish',
+    'search' => 'Qidirish...',
+
+
+
+    'dashboard_title' => 'Boshqaruv paneli',
+    'system_overview' => 'Tizim haqida umumiy ma’lumot',
+    'welcome' => 'Xush kelibsiz!',
+    'dashboard_description' => 'Atamalar va ta’riflar tizimining holati haqida umumiy ma’lumot.',
+    'add_term' => 'Atama qo‘shish',
+    'total_terms' => 'Jami atamalar',
+    'vs_last_month' => 'o‘tgan oyga nisbatan',
+    'visits' => 'Tashriflar',
+    'for_selected_period' => 'tanlangan davr uchun',
+    'technologies' => 'Texnologiyalar',
+    'this_month' => 'shu oyda',
+    'users' => 'Foydalanuvchilar',
+    'visits_statistics' => 'Tashriflar statistikasi',
+    'visits_dynamics' => 'Tizimga tashriflar dinamikasi',
+    'terms_by_language' => 'Tillar bo‘yicha atamalar',
+    'translation_completeness' => 'Tarjimalarning to‘liqligi',
+    'translations' => 'tarjima',
+    'uzbek' => 'O‘zbekcha',
+    'russian' => 'Ruscha',
+    'english' => 'Inglizcha',
+    'latest_terms' => 'So‘nggi atamalar',
+    'recently_added_records' => 'Yaqinda qo‘shilgan yozuvlar',
+    'all_terms' => 'Barcha atamalar',
+    'term' => 'Atama',
+    'category' => 'Kategoriya',
+    'languages' => 'Tillar',
+    'status' => 'Holati',
+    'date' => 'Sana',
+    'dictionary_status' => 'Lug‘at holati',
+    'publication_and_review' => 'Nashr qilish va tekshirish',
+    'published' => 'Nashr qilingan',
+    'drafts' => 'Qoralamalar',
+    'draft' => 'Qoralama',
+    'pending_review' => 'Tekshiruvda',
+    'need_attention' => 'E’tibor talab qiladi',
+    'incomplete_terms' => 'Tarjimalari to‘liq bo‘lmagan atamalar soni: :count.',
+    'popular_terms' => 'Mashhur atamalar',
+    'by_number_of_views' => 'Ko‘rishlar soni bo‘yicha',
+    'views' => 'ko‘rish',
+    'recent_activity' => 'So‘nggi faoliyat',
+    'admin_panel_activity' => 'Boshqaruv panelidagi faollik',
+    'activity_term_added' => 'Yangi atama qo‘shildi',
+    'activity_translation_updated' => 'Tarjima yangilandi',
+    'activity_term_published' => 'Atama nashr qilindi',
+    'minutes_ago' => ':count daqiqa oldin',
+    'hours_ago' => ':count soat oldin',
+    'footer_title' => 'Terminology Management System · Boshqaruv paneli',
+    'radio_frequency_spectrum' => 'Radiochastota spektri',
+    'spectrum_management' => 'Spektrni boshqarish',
+
+
+     // Technologies
+    'radio_technologies' => 'Radioaloqa texnologiyalari',
+    'manage_technologies' => 'Texnologiyalar va ularning tasnifini boshqarish',
+    'add_technology' => 'Texnologiya qo‘shish',
+    'total_technologies' => 'Jami texnologiyalar',
+    'current_page' => 'Joriy sahifada',
+
+    'search_and_filter' => 'Qidiruv va filtrlash',
+    'search_technology_description' => 'Texnologiyani nomi, kategoriyasi yoki holati bo‘yicha qidiring',
+    'technology_search_placeholder' => 'Nomi, belgilanishi yoki qisqartmasi...',
+
+    'all_categories' => 'Barcha kategoriyalar',
+    'all_statuses' => 'Barcha holatlar',
+
+    'technology_list' => 'Texnologiyalar ro‘yxati',
+    'registered_technologies' => 'Ro‘yxatga olingan radioaloqa texnologiyalari',
+    'technology' => 'Texnologiya',
+
+    'media_management' => 'Rasmlarni boshqarish',
+
+    'previous' => 'Oldingi',
+    'next' => 'Keyingi',
+
+    'technologies_not_found' => 'Texnologiyalar topilmadi',
+    'technologies_empty_description' => 'Berilgan parametrlar bo‘yicha hech narsa topilmadi. Filtrlarni o‘zgartiring yoki yangi texnologiya qo‘shing.',
+
+    'confirm_delete_technology' => '":name" texnologiyasini o‘chirmoqchimisiz?',
+    
+
+    //Users
+    'user_management' => 'Foydalanuvchilarni boshqarish',
+    'user_management_description' => 'Tizim foydalanuvchilari va ularning rollarini boshqarish.',
+    'add_user' => 'Foydalanuvchi qo‘shish',
+    'total_users' => 'Jami foydalanuvchilar',
+    'administrators' => 'Administratorlar',
+    'search_users' => 'Qidirish',
+    'search_users_placeholder' => 'Ism yoki email bo‘yicha qidirish...',
+    'reset_search' => 'Tozalash',
+    'user_list' => 'Foydalanuvchilar ro‘yxati',
+    'user_total_label' => 'Jami:',
+    'user_name_label' => 'Foydalanuvchi',
+    'user_email_label' => 'Email',
+    'user_role_label' => 'Rol',
+    'user_registration_date' => 'Ro‘yxatdan o‘tgan sana',
+    'user_actions' => 'Amallar',
+    'edit_user' => 'Tahrirlash',
+    'user_password_management' => 'Parolni boshqarish',
+    'user_role_management' => 'Rollarni boshqarish',
+    'user_block' => 'Foydalanuvchini bloklash',
+    'user_unblock' => 'Foydalanuvchini blokdan chiqarish',
+    'user_delete' => 'O‘chirish',
+    'users_not_found' => 'Foydalanuvchilar topilmadi',
+    'users_empty_description' => 'Qidiruv parametrlarini o‘zgartiring yoki filtrni tozalang.',
+    'showing_users_range' => ':total foydalanuvchidan :from–:to tasi ko‘rsatilmoqda',
+    'user_role_admin' => 'Administrator',
+    'user_role_editor' => 'Muharrir',
+    'user_role_user' => 'Foydalanuvchi',
+    'user_status_blocked' => 'Bloklangan',
+    'user_status_active' => 'Faol',
+    'confirm_block_user' => 'Haqiqatan ham ushbu foydalanuvchini bloklamoqchimisiz?',
+    'confirm_block_user_description' => 'Bu amal foydalanuvchining tizimga kirishini taqiqlaydi.',
+    'user_blocked_success' => 'Foydalanuvchi muvaffaqiyatli bloklandi',
+    'user_unblocked_success' => 'Foydalanuvchi blokdan muvaffaqiyatli chiqarildi',
+    'user_deleted_success' => 'Foydalanuvchi muvaffaqiyatli o‘chirildi',
+    'user_block_error' => 'Foydalanuvchini bloklashda xatolik yuz berdi',
+    'user_delete_error' => 'Foydalanuvchini o‘chirishda xatolik yuz berdi',
+    'confirm_delete_user' => ':name foydalanuvchisini o‘chirishga ishonchingiz komilmi?',
+    'confirm_delete_user_description' => 'Bu amalni bekor qilib bo‘lmaydi.',
+
+
+];

@@ -1,10 +1,12 @@
 import { useState,useEffect } from 'react';
-import { useForm } from '@inertiajs/react';
+import { useForm,usePage } from '@inertiajs/react';
 import { Save, X } from 'lucide-react';
 import { swalError,swalSuccess } from '../../Utils/swal';
 export default function CreateTermForm({ onClose }) {
 
-    const [activeLanguage, setActiveLanguage] = useState('uz');
+    const { props } = usePage();
+    const t = props.translations; 
+    const [activeLanguage, setActiveLanguage] = useState(props.user?.language ?? 'uz');
   
     const { data, setData, post, processing, errors, reset } = useForm({
         status: 'draft',
@@ -32,8 +34,6 @@ export default function CreateTermForm({ onClose }) {
             },
         },
     });
-
-
 
 
     const languages = [

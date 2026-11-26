@@ -1,65 +1,94 @@
 
 import React, { useState } from 'react';
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Head, Link, usePage,router } from '@inertiajs/react';
 import {
     LayoutDashboard, BookOpen, Cpu, Users, Settings,
     ChartNoAxesCombined, Search, Bell, ChevronDown,
     Plus, Globe2, Activity, Menu, X,
 } from 'lucide-react';
+import axios from 'axios';
 
-const menu = [
-    { label: 'Главная', href: '/admin', icon: LayoutDashboard },
-    { label: 'Термины и определения', href: '/admin/terms', icon: BookOpen },
-    { label: 'Технологии', href: '/admin/technologies', icon: Cpu },
-    { label: 'Пользователи', href: '/admin/users', icon: Users },
-    { label: 'Статистика', href: '/admin/statistics', icon: ChartNoAxesCombined },
-    { label: 'Настройки', href: '/admin/settings', icon: Settings },
-];
+
 
 export default function AdminLayout({
     children,
     title = 'Главная панель',
     termCount = 0,
 }) {
-    const { url, props } = usePage();
-    const [mobileOpen, setMobileOpen] = useState(false);
 
+   
+    const { url, props } = usePage();
+    const t = props.translations;
+
+
+    const menu = [
+    { label: t.dashboard, href: '/admin', icon: LayoutDashboard },
+    { label: t.terms, href: '/admin/terms', icon: BookOpen },
+    { label: t.technologies, href: '/admin/technologies', icon: Cpu },
+    { label: t.users, href: '/admin/users', icon: Users },
+    { label: t.statistics, href: '/admin/statistics', icon: ChartNoAxesCombined },
+    { label:t.settings, href: '/admin/settings', icon: Settings },
+];
+
+    
+    const [mobileOpen, setMobileOpen] = useState(false);
     const user = props.auth?.user;
     const userName = user?.name ?? 'Администратор';
-
     const isActive = (href) => {
         if (href === '/admin') {
             return url === '/admin' || url === '/admin/';
         }
-
         return url === href || url.startsWith(`${href}/`);
     };
+    
+
+    const languages = [
+        { code: 'ru', label: 'Русский' },
+        { code: 'uz', label: "O'zbekcha" },
+        { code: 'en', label: 'English' },
+    ];
+
+
+    const changeLanguage = async (language) => {
+        try {
+            const response = await axios.post('/admin/users/language', {
+                language:language.toLowerCase(),
+            });
+
+            if (response.data.success) {
+                setLocale(language)
+                // после изменения перезагрузить Inertia props
+                router.reload({
+                    only: ['auth', 'main_menu','translations'],
+                });
+            }
+        } catch (error) {
+            console.error(t.language_change_error+':', error);
+        }
+    };
+
+    const [locale, setLocale] = useState('ru');
 
     return (
         <>
             <Head title={title} />
-
             <div className="min-h-screen bg-slate-50 text-slate-800">
-
                 {mobileOpen && (
                     <button
-                        aria-label="Закрыть меню"
+                        aria-label={t.close_menu}
                         onClick={() => setMobileOpen(false)}
                         className="fixed inset-0 z-40 bg-slate-950/30 lg:hidden"
                     />
                 )}
-
                 {/* SIDEBAR */}
                 <aside className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-slate-200 bg-white transition-transform lg:translate-x-0 ${
                     mobileOpen ? 'translate-x-0' : '-translate-x-full'
                 }`}>
-
                     <div className="flex h-20 items-center justify-between border-b border-slate-100 px-6">
                         <Link href="/admin" className="flex items-center gap-3">
                             <div className="rounded-xl bg-indigo-600 p-2.5 text-white">
                                 <Activity size={21} />
                             </div>
-
                             <div>
                                 <div className="font-bold tracking-tight text-slate-900">
                                     TERMINOLOGY
@@ -69,7 +98,6 @@ export default function AdminLayout({
                                 </div>
                             </div>
                         </Link>
-
                         <button
                             onClick={() => setMobileOpen(false)}
                             className="text-slate-400 lg:hidden"
@@ -77,12 +105,10 @@ export default function AdminLayout({
                             <X size={20} />
                         </button>
                     </div>
-
                     <div className="px-4 pt-7">
                         <p className="px-3 pb-3 text-[10px] font-bold uppercase tracking-[.16em] text-slate-400">
-                            Рабочая область
+                            {t.workspace}
                         </p>
-
                         <nav className="space-y-1">
                             {menu.map(({ label, href, icon: Icon }) => (
                                 <Link
@@ -105,37 +131,34 @@ export default function AdminLayout({
                                     )}
                                 </Link>
                             ))}
-                        </nav>
-                    </div>
 
+                        </nav>
+                        
+                    </div>
                     {/* SIDEBAR FOOTER */}
                     <div className="mt-auto p-4">
                         <div className="rounded-2xl bg-slate-900 p-4 text-white">
                             <div className="mb-2 flex items-center gap-2 text-indigo-300">
                                 <Globe2 size={17} />
                                 <span className="text-xs font-semibold">
-                                    Многоязычный словарь
+                                    {t.multilingual_dictionary}
                                 </span>
                             </div>
-
                             <p className="text-xs leading-5 text-slate-300">
-                                Управляйте терминами и переводами в одном месте.
+                                {t.manage_terms_and_translations}
                             </p>
-
                             <Link
                                 href="/admin/terms/create"
                                 className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-xs font-semibold hover:bg-white/15"
                             >
                                 <Plus size={14} />
-                                Добавить термин
+                                {t.add_term}
                             </Link>
                         </div>
-
                         <div className="mt-4 flex items-center gap-3 px-2">
                             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700">
                                 {userName.substring(0, 2).toUpperCase()}
                             </div>
-
                             <div className="min-w-0 flex-1">
                                 <p className="truncate text-sm font-semibold">
                                     {userName}
@@ -144,18 +167,14 @@ export default function AdminLayout({
                                     {user?.email ?? 'Системный доступ'}
                                 </p>
                             </div>
-
                             <Settings size={17} className="text-slate-400" />
                         </div>
                     </div>
                 </aside>
-
                 {/* MAIN CONTENT */}
                 <main className="min-h-screen lg:pl-64">
-
                     {/* HEADER */}
                     <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-8">
-
                         <div className="flex items-center gap-3">
                             <button
                                 onClick={() => setMobileOpen(true)}
@@ -163,10 +182,9 @@ export default function AdminLayout({
                             >
                                 <Menu size={21} />
                             </button>
-
                             <div>
                                 <p className="text-xs text-slate-400">
-                                    Рабочая область / {title}
+                                    {t.workspace} / {title}
                                 </p>
                                 <h1 className="text-lg font-semibold text-slate-900">
                                     {title}
@@ -178,7 +196,7 @@ export default function AdminLayout({
                             <div className="hidden items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 sm:flex">
                                 <Search size={16} className="text-slate-400" />
                                 <input
-                                    placeholder="Поиск..."
+                                    placeholder={t.search}
                                     className="w-36 bg-transparent text-sm outline-none"
                                 />
                             </div>
@@ -187,10 +205,28 @@ export default function AdminLayout({
                                 <Bell size={18} />
                                 <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-rose-500" />
                             </button>
+                            <div className="relative">
+                                <select
+                                    value={locale}
+                                    onChange={(e) =>{
+                                            setLocale(e.target.value)
+                                            changeLanguage(e.target.value)
+                                        } 
+                                    }
+                                    className="cursor-pointer appearance-none rounded-xl border border-slate-200 bg-white py-2 pl-3 pr-8 text-sm font-medium text-slate-600"
+                                >
+                                    {languages.map((language) => (
+                                        <option key={language.code} value={language.code}>
+                                            {language.label}
+                                        </option>
+                                    ))}
+                                </select>
+                                <ChevronDown
+                                    size={14}
+                                    className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2"
+                                />
+                            </div>
 
-                            <button className="hidden items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 sm:flex">
-                                RU <ChevronDown size={14} />
-                            </button>
                         </div>
                     </header>
 

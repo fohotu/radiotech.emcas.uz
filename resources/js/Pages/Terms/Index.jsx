@@ -1,5 +1,5 @@
 
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router ,usePage} from '@inertiajs/react';
 import {
     Search,
     Plus,
@@ -44,6 +44,9 @@ export default function Index({ terms, filters = {} }) {
 
     const items = terms?.data ?? [];
     const links = terms?.links ?? [];
+
+    const { props } = usePage();
+    const t = props.translations; 
 
     function submitSearch(e) {
         e.preventDefault();
@@ -119,8 +122,8 @@ export default function Index({ terms, filters = {} }) {
     };
 
     return (
-        <AdminLayout title="Термины и определения">
-            <Head title="Термины и определения" />
+        <AdminLayout title={t.page_title}>
+            <Head title={t.page_title} />
 
             <div className="mx-auto w-full max-w-[1600px] space-y-6">
 
@@ -128,17 +131,17 @@ export default function Index({ terms, filters = {} }) {
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
                         <div className="flex items-center gap-2 text-sm text-slate-400">
-                            <span>Справочник</span>
+                            <span>{t.breadcrumb}</span>
                             <span>/</span>
-                            <span className="text-indigo-600">Термины</span>
+                            <span className="text-indigo-600">{t.breadcrumb_terms}</span>
                         </div>
 
                         <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
-                            Термины и определения
+                            {t.page_title}
                         </h1>
 
                         <p className="mt-1 text-sm text-slate-500">
-                            Управление терминологическим справочником и переводами
+                            {t.description}
                         </p>
                     </div>
 
@@ -148,7 +151,7 @@ export default function Index({ terms, filters = {} }) {
                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-indigo-200 transition hover:bg-indigo-700 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-indigo-100"
                     >
                         <Plus size={18} strokeWidth={2.3} />
-                        Добавить термин
+                        {t.add}
                     </button>
                 </div>
 
@@ -161,7 +164,7 @@ export default function Index({ terms, filters = {} }) {
 
                         <div>
                             <p className="text-sm text-slate-500">
-                                Всего терминов
+                               {t.total_terms}
                             </p>
                             <p className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
                                 {terms?.total ?? items.length}
@@ -176,7 +179,7 @@ export default function Index({ terms, filters = {} }) {
 
                         <div>
                             <p className="text-sm text-slate-500">
-                                Опубликованные
+                                {t.published}
                             </p>
                             <p className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
                                 {terms?.published_count ?? '—'}
@@ -191,7 +194,7 @@ export default function Index({ terms, filters = {} }) {
 
                         <div>
                             <p className="text-sm text-slate-500">
-                                Черновики
+                                {t.drafts}
                             </p>
                             <p className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
                                 {terms?.draft_count ?? '—'}
@@ -207,16 +210,16 @@ export default function Index({ terms, filters = {} }) {
                     <div className="flex flex-col justify-between gap-3 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-center sm:px-6">
                         <div>
                             <h2 className="text-base font-bold text-slate-900">
-                                Список терминов
+                                {t.list_title}
                             </h2>
                             <p className="mt-1 text-sm text-slate-500">
-                                Все термины терминологического справочника
+                                {t.list_description}
                             </p>
                         </div>
 
                         <span className="inline-flex w-fit items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-sm font-medium text-slate-600 ring-1 ring-inset ring-slate-200">
                             <span className="size-2 rounded-full bg-indigo-500" />
-                            {terms?.total ?? items.length} записей
+                            {terms?.total ?? items.length} {t.records}
                         </span>
                     </div>
 
@@ -246,10 +249,10 @@ export default function Index({ terms, filters = {} }) {
                                 onChange={(e) => changeStatus(e.target.value)}
                                 className="h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-700 outline-none transition hover:border-slate-300 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-50 lg:w-52"
                             >
-                                <option value="">Все статусы</option>
-                                <option value="draft">Черновик</option>
-                                <option value="published">Опубликован</option>
-                                <option value="archived">В архиве</option>
+                                <option value="">{t.all_statuses}</option>
+                                <option value="draft">{t.status_draft}</option>
+                                <option value="published">{t.status_published}</option>
+                                <option value="archived">{t.status_archived}</option>
                             </select>
 
                             <button
@@ -257,7 +260,7 @@ export default function Index({ terms, filters = {} }) {
                                 className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white transition hover:bg-slate-700"
                             >
                                 <Search size={16} />
-                                Найти
+                                {t.search}
                             </button>
 
                             {(search || status) && (
@@ -267,7 +270,7 @@ export default function Index({ terms, filters = {} }) {
                                     className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-600 transition hover:bg-slate-100"
                                 >
                                     <X size={16} />
-                                    Сбросить
+                                    {t.reset}
                                 </button>
                             )}
                         </form>
@@ -281,19 +284,19 @@ export default function Index({ terms, filters = {} }) {
                                     <thead>
                                         <tr className="border-b border-slate-100 bg-white">
                                             <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                                                Термин
+                                                {t.term}
                                             </th>
                                             <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                                                Статус
+                                                {t.status}
                                             </th>
                                             <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                                                Просмотры
+                                                {t.column_views}
                                             </th>
                                             <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                                                Дата создания
+                                                {t.column_created_at}
                                             </th>
                                             <th className="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wider text-slate-400">
-                                                Действия
+                                                {t.column_actions}
                                             </th>
                                         </tr>
                                     </thead>
@@ -396,11 +399,11 @@ export default function Index({ terms, filters = {} }) {
                             {links.length > 0 && (
                                 <div className="flex flex-col justify-between gap-4 border-t border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
                                     <p className="text-sm text-slate-500">
-                                        Показано{' '}
+                                        {t.showing}{' '}
                                         <span className="font-semibold text-slate-700">
                                             {terms?.from ?? 0}–{terms?.to ?? 0}
                                         </span>
-                                        {' '}из{' '}
+                                        {' '}{t.of}{' '}
                                         <span className="font-semibold text-slate-700">
                                             {terms?.total ?? 0}
                                         </span>
@@ -451,12 +454,11 @@ export default function Index({ terms, filters = {} }) {
                             </div>
 
                             <h3 className="mt-5 text-base font-semibold text-slate-800">
-                                Термины не найдены
+                                {t.empty_title}
                             </h3>
 
                             <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500">
-                                По заданным параметрам ничего не найдено.
-                                Попробуйте изменить запрос или добавьте новый термин.
+                                {t.empty_description}
                             </p>
 
                             <button
@@ -464,7 +466,7 @@ export default function Index({ terms, filters = {} }) {
                                 onClick={clearFilters}
                                 className="mt-5 text-sm font-semibold text-indigo-600 transition hover:text-indigo-700"
                             >
-                                Сбросить фильтры
+                                {t.reset}
                             </button>
                         </div>
                     )}
