@@ -5,6 +5,8 @@ import { Search } from 'lucide-react';
 export default function SearchSection({
     query,
     setQuery,
+    onSearch,
+    popularQuery
 }) {
     const popularQueries = [
         'Радиочастотный спектр',
@@ -42,30 +44,31 @@ export default function SearchSection({
                     </p>
 
                     {/* Search input */}
-                    <div className="mx-auto mt-9 flex max-w-2xl items-center gap-3 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-200/60">
-                        <Search
-                            className="ml-3 shrink-0 text-slate-400"
-                            size={22}
-                        />
-
-                        <input
-                            type="text"
-                            value={query}
-                            onChange={(event) => setQuery(event.target.value)}
-                            placeholder="Введите термин, определение или аббревиатуру..."
-                            className="min-w-0 flex-1 border-0 bg-transparent py-3 text-sm outline-none focus:ring-0 sm:text-base"
-                        />
-
-                        {query && (
-                            <button
-                                type="button"
-                                onClick={() => setQuery('')}
-                                className="rounded-lg px-2 py-2 text-sm text-slate-400 hover:text-slate-700"
-                            >
-                                Очистить
-                            </button>
-                        )}
-                    </div>
+                     <form
+                            onSubmit={onSearch}
+                            className="mx-auto mt-9 flex max-w-2xl items-center gap-3 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-200/60"
+                        >
+                                <Search
+                                    className="ml-3 shrink-0 text-slate-400"
+                                    size={22}
+                                />
+                                <input
+                                    type="text"
+                                    value={query}
+                                    onChange={(event) => setQuery(event.target.value)}
+                                    placeholder="Введите термин, определение или аббревиатуру..."
+                                    className="min-w-0 flex-1 border-0 bg-transparent py-3 text-sm outline-none focus:ring-0 sm:text-base"
+                                />
+                                {query && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setQuery('')}
+                                        className="rounded-lg px-2 py-2 text-sm text-slate-400 hover:text-slate-700"
+                                    >
+                                        Очистить
+                                    </button>
+                                )}
+                    </form>
 
                     {/* Popular queries */}
                     <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm">
@@ -77,7 +80,10 @@ export default function SearchSection({
                             <button
                                 type="button"
                                 key={term}
-                                onClick={() => setQuery(term)}
+                                onClick={() => {
+                                    setQuery(term)
+                                    popularQuery(term)
+                                }}
                                 className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-slate-600 transition hover:border-blue-200 hover:text-blue-700"
                             >
                                 {term}

@@ -23,8 +23,11 @@ export default function Index({
     const [language, setLanguage] = useState('Все языки');
     const [selectedTerm, setSelectedTerm] = useState(null);
 
+
+   
+
     // Поиск выполняется на сервере, поскольку используется пагинация.
-    const handleSearch = (value = query) => {
+    const handleSearch1 = (value = query) => {
         router.get(
             window.location.pathname,
             {
@@ -38,6 +41,25 @@ export default function Index({
                 replace: true,
             }
         );
+    };
+
+
+    const handleSearch = (event) => {
+        event.preventDefault();
+
+        if (!query.trim()) return;
+
+        router.get('/search', {
+            search: query.trim(),
+        });
+    };
+
+    const popularQuery = (searchQuery = query) => {
+        if (!searchQuery.trim()) return;
+
+        router.get('/search', {
+            search: searchQuery.trim(),
+        });
     };
 
     const handleCategoryChange = (value) => {
@@ -101,6 +123,7 @@ export default function Index({
                 query={query}
                 setQuery={setQuery}
                 onSearch={handleSearch}
+                popularQuery={popularQuery}
             />
 
             {/* Statistics */}

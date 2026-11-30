@@ -24,9 +24,11 @@ use App\Http\Requests\Users\UpdateUserInfoRequest;
 use App\Http\Requests\Users\UpdateUserPasswordRequest;
 use App\Http\Requests\Users\UpdateUserRoleRequest;
 
+use Illuminate\Support\Facades\DB;
+
 class UserController extends Controller
 {
-    public function index1(Request $request): Response
+    public function index(Request $request): Response
     {
         $users = User::query()
             ->select('id', 'name', 'email', 'role', 'created_at','status')
@@ -50,7 +52,7 @@ class UserController extends Controller
 
 
 
-    public function index(Request $request): Response
+    public function index2(Request $request): Response
     {
         $language = in_array($request->language, ['ru', 'uz', 'en'])
             ? $request->language

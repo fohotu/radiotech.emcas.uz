@@ -11,16 +11,61 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Public\HomeController;
+use App\Http\Controllers\Public\SearchController;
+
+use App\Http\Controllers\Public\TechnologyController as P_TechnologyController;
 
 //use App\Models\User;
 use App\Domain\Users\Models\User;
 use Illuminate\Support\Facades\Auth;
 
+use Symfony\Component\Yaml\Yaml;
 
 Route::get('/', function () {
     return Inertia::render('Home');
 })->name('home');
 
+/**TEST */
+
+Route::get('/orders/archive/test', function () {
+    $orderData = [
+        'order' => [
+            'number' => 'ORD-1001',
+            'customer' => 'Тестовый Клиент',
+            'amount' => 150.50,
+            'currency' => 'USD',
+            'status' => 'new',
+            'created_at' => now()->toDateTimeString(),
+        ],
+    ];
+
+    $yamlContent = Yaml::dump($orderData, 4, 2);
+
+    $testDocumentContent = "Тестовый документ по заказу #ORD-1001\nКлиент: Тестовый Клиент\nСумма: 150.50 USD\n";
+
+    $tempDir = storage_path('app/temp-archives');
+    if (!is_dir($tempDir)) {
+        mkdir($tempDir, 0755, true);
+    }
+
+    $zipPath = $tempDir . DIRECTORY_SEPARATOR . 'order-test-' . uniqid() . '.zip';
+
+    $zip = new ZipArchive();
+    if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+        abort(500, 'Не удалось создать ZIP-архив.');
+    }
+
+    $zip->addFromString('Order/order.yaml', $yamlContent);
+    $zip->addFromString('Order/document/test-document.txt', $testDocumentContent);
+    $zip->close();
+
+    return response()
+        ->download($zipPath, 'Order-ORD-1001.zip')
+        ->deleteFileAfterSend(true);
+
+});
+
+/**TEST */
 
 /*
 
@@ -32,9 +77,12 @@ Route::get('/', function () {
 */
 
 
-Route::get('/home', [HomeController::class, 'index'])
-    ->name('home');
+Route::get('/home', [HomeController::class, 'index'])->name('home');
 
+Route::get('/categories/{category}/technologies', [P_TechnologyController::class, 'getByCategory'])
+    ->name('categories.technologies');
+
+Route::get('/search', [SearchController::class, 'index'])->name('search');
  
 /*
    

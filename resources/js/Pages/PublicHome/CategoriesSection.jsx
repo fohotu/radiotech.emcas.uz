@@ -1,5 +1,5 @@
-
 import React from 'react';
+import { router } from '@inertiajs/react';
 import {
     Radio,
     Wifi,
@@ -8,54 +8,25 @@ import {
     ArrowRight,
 } from 'lucide-react';
 
-const categories = [
-    {
-        id: 1,
-        title: 'Радиочастотный спектр',
-        count: 420,
-        icon: Radio,
-        color: 'blue',
-    },
-    {
-        id: 2,
-        title: 'Радиосвязь',
-        count: 365,
-        icon: Wifi,
-        color: 'violet',
-    },
-    {
-        id: 3,
-        title: 'Телекоммуникации',
-        count: 512,
-        icon: Network,
-        color: 'emerald',
-    },
-    {
-        id: 4,
-        title: 'Стандарты ITU',
-        count: 284,
-        icon: Globe2,
-        color: 'amber',
-    },
+const icons = [Radio, Wifi, Network, Globe2];
+
+const colors = [
+    'bg-blue-50 text-blue-700',
+    'bg-violet-50 text-violet-700',
+    'bg-emerald-50 text-emerald-700',
+    'bg-amber-50 text-amber-700',
 ];
 
-const colors = {
-    blue: 'bg-blue-50 text-blue-700',
-    violet: 'bg-violet-50 text-violet-700',
-    emerald: 'bg-emerald-50 text-emerald-700',
-    amber: 'bg-amber-50 text-amber-700',
-};
-
 export default function CategoriesSection({
+    categories = [],
     selectedCategory,
     setCategory,
 }) {
     const selectCategory = (category) => {
         setCategory(category);
-
-        document
-            .getElementById('catalog')
-            ?.scrollIntoView({ behavior: 'smooth' });
+        router.get(`/categories/${category}/technologies`,{});
+   
+            
     };
 
     return (
@@ -69,7 +40,7 @@ export default function CategoriesSection({
                 </p>
 
                 <h2 className="mt-1 text-2xl font-bold text-slate-900">
-                    Категории терминов
+                    Категории технологие
                 </h2>
 
                 <p className="mt-2 text-sm text-slate-500">
@@ -78,33 +49,40 @@ export default function CategoriesSection({
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {categories.map((item) => {
-                    const Icon = item.icon;
+                {categories.map((item, index) => {
+                    const Icon = icons[index % icons.length];
 
-                    const active = selectedCategory === item.title;
+                    const active = selectedCategory === item.id;
+
+                    const title =
+                        item.translations?.[0]?.name ?? item.name;
 
                     return (
                         <button
                             type="button"
                             key={item.id}
-                            onClick={() => selectCategory(item.title)}
-                            className={`group rounded-2xl border bg-white p-5 text-left transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg ${
+                            onClick={() => selectCategory(item.id)}
+                            className={`group cursor-pointer rounded-2xl border bg-white p-5 text-left transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg ${
                                 active
                                     ? 'border-blue-500 ring-2 ring-blue-100'
                                     : 'border-slate-200'
                             }`}
                         >
-                            <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${colors[item.color]}`}>
+                            <div
+                                className={`flex h-12 w-12 items-center justify-center rounded-xl ${
+                                    colors[index % colors.length]
+                                }`}
+                            >
                                 <Icon size={24} />
                             </div>
 
                             <h3 className="mt-5 font-semibold leading-6 text-slate-800 group-hover:text-blue-700">
-                                {item.title}
+                                {title}
                             </h3>
 
                             <div className="mt-3 flex items-center justify-between">
                                 <span className="text-sm text-slate-500">
-                                    {item.count} терминов
+                                    {item.terms_count ?? 0} терминов
                                 </span>
 
                                 <ArrowRight
