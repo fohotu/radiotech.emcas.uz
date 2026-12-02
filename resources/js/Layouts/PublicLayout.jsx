@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import {usePage, router } from '@inertiajs/react';
 import {
     BookOpen,
     Menu,
@@ -7,13 +8,31 @@ import {
 } from 'lucide-react';
 
 export default function PublicLayout({ children }) {
+
     const [mobileMenu, setMobileMenu] = useState(false);
 
+    const { locale } = usePage().props;
+   // const [locale, setLocale] = useState('uz');
+
+    const languages = [
+        { code: 'uz', label: 'UZ' },
+        { code: 'ru', label: 'RU' },
+        { code: 'en', label: 'EN' },
+    ];
+
+    const changeLocale = (language) => {
+        router.post(route('locale.switch'), {
+            locale: language,
+        }, {
+            preserveScroll: true,
+        });
+    };
+
     const navigation = [
-        { title: 'Поиск терминов', href: '#search' },
-        { title: 'Категории', href: '#categories' },
-        { title: 'Словарь', href: '#catalog' },
-        { title: 'О системе', href: '#about' },
+        { title: 'Поиск терминов', href: '/search' },
+        { title: 'Технологии', href: '/technologies' },
+        { title: 'Словарь', href: '/dictionaries' },
+        { title: 'О системе', href: '/about' },
     ];
 
     return (
@@ -54,6 +73,26 @@ export default function PublicLayout({ children }) {
 
                     {/* Actions */}
                     <div className="flex items-center gap-3">
+
+                        {/* Language Switcher */}
+                        <div className="flex items-center rounded-lg border border-slate-200 bg-white p-1">
+                            {languages.map((language) => (
+                                <button
+                                    key={language.code}
+                                    type="button"
+                                    onClick={() => changeLocale(language.code)}
+                                    className={`rounded-md px-2.5 py-1.5 text-xs font-bold transition ${
+                                        locale === language.code
+                                            ? 'bg-blue-700 text-white'
+                                            : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800'
+                                    }`}
+                                >
+                                    {language.label}
+                                </button>
+                            ))}
+                        </div>    
+
+
                         <button
                             type="button"
                             onClick={() => setMobileMenu(!mobileMenu)}

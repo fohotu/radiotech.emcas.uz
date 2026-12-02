@@ -12,6 +12,8 @@ use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\SearchController;
+use App\Http\Controllers\Public\DictionaryController;
+use App\Http\Controllers\Public\LocaleController;
 
 use App\Http\Controllers\Public\TechnologyController as P_TechnologyController;
 
@@ -77,12 +79,27 @@ Route::get('/orders/archive/test', function () {
 */
 
 
+Route::post('/locale', [LocaleController::class, 'update'])
+    ->name('locale.switch');
+
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 
-Route::get('/categories/{category}/technologies', [P_TechnologyController::class, 'getByCategory'])
-    ->name('categories.technologies');
+Route::get('/technologies/category/{category}', [P_TechnologyController::class, 'getByCategory'])
+    ->name('technologies.category');
+
+Route::get('/technologies', [P_TechnologyController::class, 'getByCategory'])
+    ->name('technologies');
 
 Route::get('/search', [SearchController::class, 'index'])->name('search');
+
+
+// Словари
+Route::get('/dictionaries', [DictionaryController::class, 'index'])
+    ->name('dictionaries.index');
+
+// Термины выбранного словаря
+Route::get('/dictionaries/{source}', [DictionaryController::class, 'show'])
+    ->name('dictionaries.show');
  
 /*
    

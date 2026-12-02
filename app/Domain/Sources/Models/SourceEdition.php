@@ -4,6 +4,10 @@ namespace App\Domain\Sources\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+
+use App\Domain\Terms\Models\Term;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
 class SourceEdition extends Model
 {
     protected $fillable = [
@@ -33,5 +37,16 @@ class SourceEdition extends Model
     public function source(): BelongsTo
     {
         return $this->belongsTo(Source::class);
+    }
+
+
+    public function terms()
+    {
+        return $this->belongsToMany(
+            \App\Domain\Terms\Models\Term::class,
+            'term_definitions',
+            'source_edition_id',
+            'term_id'
+        )->distinct();
     }
 }

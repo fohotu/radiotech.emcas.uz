@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Term extends Model
 {
+    
     use SoftDeletes;
 
     protected $fillable = [
@@ -33,11 +34,6 @@ class Term extends Model
         return $this->hasMany(TermTranslation::class,'term_id');
     }
 
-    public function definitions(): HasMany
-    {
-        return $this->hasMany(TermDefinition::class,'term_id');
-    }
-
     public function aliases(): HasMany
     {
         return $this->hasMany(TermAlias::class);
@@ -57,6 +53,13 @@ class Term extends Model
     {
         return $this->belongsTo(\App\Models\User::class, 'updated_by');
     }
+
+    public function definitions(): HasMany
+    {
+        return $this->hasMany(TermDefinition::class,'term_id');
+    }
+
+
 
 
     

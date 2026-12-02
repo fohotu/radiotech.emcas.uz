@@ -17,6 +17,7 @@ export default function ByCategory({
     categories,
 }) {
     const [selectedTechnology, setSelectedTechnology] = useState(null);
+    const technologyList = technologies.data;
 
     const locale = 'ru';
 
@@ -26,8 +27,12 @@ export default function ByCategory({
         ) ?? translations?.[0];
     };
 
-    const categoryTranslation = getTranslation(category.translations);
-    const categoryName = categoryTranslation?.name;
+
+    const categoryTranslation = category
+    ? getTranslation(category.translations)
+    : null;
+
+    const categoryName = categoryTranslation?.name || 'Все технологии';
 
     return (
         <PublicLayout>
@@ -44,7 +49,7 @@ export default function ByCategory({
                     <span className="mx-2">/</span>
 
                     <span className="text-slate-800">
-                        {categoryName} 11
+                        {categoryName}
                     </span>
                 </div>
 
@@ -64,13 +69,13 @@ export default function ByCategory({
                             </h1>
 
                             <p className="mt-2 text-sm text-slate-500">
-                                Технологии данной категории: {technologies.length}
+                                Технологии данной категории: {technologies.total}
                             </p>
                         </div>
 
                         {/* Technologies */}
                         <div className="grid gap-4 sm:grid-cols-2">
-                            {technologies.map((technology) => {
+                            {technologyList.map((technology) => {
                                 const translation = getTranslation(
                                     technology.translations
                                 );
@@ -106,7 +111,30 @@ export default function ByCategory({
                             })}
                         </div>
 
-                        {technologies.length === 0 && (
+                        {technologies.links.length > 3 && (
+                            <div className="mt-8 flex flex-wrap justify-center gap-2">
+                                {technologies.links.map((link, index) => (
+                                    <Link
+                                        key={index}
+                                        href={link.url || '#'}
+                                        preserveScroll
+                                        className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
+                                            link.active
+                                                ? 'bg-blue-700 text-white'
+                                                : link.url
+                                                    ? 'border border-slate-200 bg-white text-slate-600 hover:bg-blue-50'
+                                                    : 'cursor-not-allowed border border-slate-100 text-slate-300'
+                                        }`}
+                                        onClick={(event) => {
+                                            if (!link.url) event.preventDefault();
+                                        }}
+                                        dangerouslySetInnerHTML={{ __html: link.label }}
+                                    />
+                                ))}
+                            </div>
+                        )}
+
+                        {technologyList.length === 0 && (
                             <div className="rounded-2xl border border-dashed border-slate-300 py-16 text-center">
                                 <p className="text-slate-500">
                                     В этой категории пока нет технологий.
@@ -133,7 +161,7 @@ export default function ByCategory({
                                         <Link
                                             key={item.id}
                                             href={route(
-                                                'categories.technologies',
+                                                'technologies.category',
                                                 item.id
                                             )}
                                             className="group flex items-center justify-between rounded-xl px-3 py-3 text-sm text-slate-600 transition hover:bg-blue-50 hover:text-blue-700"

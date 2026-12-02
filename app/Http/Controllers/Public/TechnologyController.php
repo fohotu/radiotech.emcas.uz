@@ -9,21 +9,31 @@ use Inertia\Response;
 
 class TechnologyController extends Controller
 {
-    public function getByCategory(int $categoryId): Response
+    public function getByCategory(?int $categoryId = null): Response
     {
-        $category = TechnologyCategory::query()
-            ->with('translations')
-            ->findOrFail($categoryId);
+
+        $category = $categoryId
+            ? TechnologyCategory::query()
+                ->with('translations')
+                ->findOrFail($categoryId)
+            : null;
 
         $technologies = Technology::query()
-            ->where('category_id', $categoryId)
             ->with('translations')
-            ->get();
+            ->when($categoryId, function ($query) use ($categoryId) {
+                $query->where('category_id', $categoryId);
+            })
+            ->paginate(12)
+            ->withQueryString();
 
         $categories = TechnologyCategory::query()
             ->with('translations')
-            ->where('id', '!=', $categoryId)
+            ->when($categoryId, function ($query) use ($categoryId) {
+                $query->where('id', '!=', $categoryId);
+            })
             ->get();
+        
+            
 
         return Inertia::render('PublicTechnologies/ByCategory', [
             'category' => $category,
