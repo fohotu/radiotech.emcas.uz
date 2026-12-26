@@ -15,7 +15,8 @@ class LocaleController extends Controller
         ]);
 
         session(['locale' => $validated['locale']]);
-        App::setLocale($validated['locale']);
+        app()->setLocale($validated['locale']);
+      //  App::setLocale($validated['locale']);
 
         return back();
     }

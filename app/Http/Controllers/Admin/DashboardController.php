@@ -52,4 +52,19 @@ class DashboardController extends Controller
             'recentActivity' => [],
         ]);
     }
+
+
+    public function editor()
+    {
+        return Inertia::render('Editor/Dashboard', [
+            'stats' => [],
+        ]);
+    }
+
+    public function user()
+    {
+        return Inertia::render('User/Dashboard', [
+            'stats' => [],
+        ]);
+    }
 }

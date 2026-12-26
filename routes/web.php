@@ -132,8 +132,20 @@ Route::get('/about', fn () => Inertia::render('About'))
 
     */
 
- Route::get('/', [HomeController::class, 'index'])
-        ->name('admin.dashboard');
+
+
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [DashboardController::class, 'admin'])->name('dashboard');
+});
+
+Route::middleware(['auth', 'role:editor'])->prefix('editor')->name('editor.')->group(function () {
+    Route::get('/', [DashboardController::class, 'editor'])->name('dashboard');
+});
+
+Route::middleware(['auth', 'role:user'])->prefix('user')->name('user.')->group(function () {
+    Route::get('/', [DashboardController::class, 'user'])->name('dashboard');
+});
+
 
 
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
@@ -228,19 +240,24 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 });
 
 
+
+use App\Http\Controllers\Auth\LoginController;
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'showLoginForm'])
+        ->name('login');
+
+    Route::post('/login', [LoginController::class, 'login'])
+        ->name('login.store');
+});
+
+
+Route::post('/logout', [LoginController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+
 //Route::middleware('auth')->group(function () {
-   Route::get('/fake-login', function () {
-        abort_unless(app()->environment('local'), 404);
 
-        $user = User::where('email', 'admin@example.com')->firstOrFail();
-
-        Auth::login($user);
-
-        request()->session()->regenerate();
-
-        return redirect('/dashboard');
-        
-    });
 
 
     /*

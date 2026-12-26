@@ -8,6 +8,9 @@ import {
 } from 'lucide-react';
 import axios from 'axios';
 
+import { useForm } from '@inertiajs/react';
+import { LogOut } from 'lucide-react';
+
 
 
 export default function AdminLayout({
@@ -20,8 +23,14 @@ export default function AdminLayout({
     const { url, props } = usePage();
     const t = props.translations;
 
+    const { post, processing } = useForm();
 
-    const menu = [
+    const logout = () => {
+        post(route('logout'));
+    };
+
+
+    const menu1 = [
     { label: t.dashboard, href: '/admin', icon: LayoutDashboard },
     { label: t.terms, href: '/admin/terms', icon: BookOpen },
     { label: t.technologies, href: '/admin/technologies', icon: Cpu },
@@ -30,9 +39,29 @@ export default function AdminLayout({
     { label:t.settings, href: '/admin/settings', icon: Settings },
 ];
 
+
+
+
     
     const [mobileOpen, setMobileOpen] = useState(false);
     const user = props.auth?.user;
+
+    const role =
+    user?.role ??
+    user?.roles?.[0]?.name ??
+    'user';
+
+    const isAdmin = role === 'admin';
+    const isEditor = role === 'editor';
+    const isUser = role === 'user';
+
+    const canManageTerms = isAdmin || isEditor;
+    const canCreateTerms = isAdmin || isEditor;
+    const canDeleteTerms = isAdmin;
+    const canManageTechnologies = isAdmin || isEditor;
+    const canViewStatistics = isAdmin || isEditor;
+
+
     const userName = user?.name ?? 'Администратор';
     const isActive = (href) => {
         if (href === '/admin') {
@@ -47,6 +76,50 @@ export default function AdminLayout({
         { code: 'uz', label: "O'zbekcha" },
         { code: 'en', label: 'English' },
     ];
+
+
+    const menu = [
+        {
+            label: t.dashboard,
+            href: '/admin',
+            icon: LayoutDashboard,
+            roles: ['admin', 'editor', 'user'],
+        },
+        {
+            label: t.terms,
+            href: '/admin/terms',
+            icon: BookOpen,
+            roles: ['admin', 'editor', 'user'],
+        },
+        {
+            label: t.technologies,
+            href: '/admin/technologies',
+            icon: Cpu,
+            roles: ['admin', 'editor', 'user'],
+        },
+        {
+            label: t.users,
+            href: '/admin/users',
+            icon: Users,
+            roles: ['admin'],
+        },
+        {
+            label: t.statistics,
+            href: '/admin/statistics',
+            icon: ChartNoAxesCombined,
+            roles: ['admin', 'editor'],
+        },
+        {
+            label: t.settings,
+            href: '/admin/settings',
+            icon: Settings,
+            roles: ['admin'],
+        },
+    ];
+
+    const visibleMenu = menu.filter(item =>
+        item.roles.includes(role)
+    );
 
 
     const changeLanguage = async (language) => {
@@ -110,7 +183,9 @@ export default function AdminLayout({
                             {t.workspace}
                         </p>
                         <nav className="space-y-1">
-                            {menu.map(({ label, href, icon: Icon }) => (
+                            {
+                                //menu.map(({ label, href, icon: Icon }) => (
+                                visibleMenu.map(({ label, href, icon: Icon }) => (
                                 <Link
                                     key={href}
                                     href={href}
@@ -147,13 +222,17 @@ export default function AdminLayout({
                             <p className="text-xs leading-5 text-slate-300">
                                 {t.manage_terms_and_translations}
                             </p>
-                            <Link
-                                href="/admin/terms/create"
-                                className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-xs font-semibold hover:bg-white/15"
-                            >
-                                <Plus size={14} />
-                                {t.add_term}
-                            </Link>
+                           
+
+                            {canCreateTerms && (
+                                <Link
+                                    href="/admin/terms/create"
+                                    className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-xs font-semibold hover:bg-white/15"
+                                >
+                                    <Plus size={14} />
+                                    {t.add_term}
+                                </Link>
+                            )}
                         </div>
                         <div className="mt-4 flex items-center gap-3 px-2">
                             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700">
@@ -166,6 +245,15 @@ export default function AdminLayout({
                                 <p className="text-xs text-slate-400">
                                     {user?.email ?? 'Системный доступ'}
                                 </p>
+                                <span className={`mt-1 inline-flex rounded-md px-2 py-0.5 text-[10px] font-semibold ${
+                                    isAdmin
+                                        ? 'bg-indigo-100 text-indigo-700'
+                                        : isEditor
+                                            ? 'bg-amber-100 text-amber-700'
+                                            : 'bg-slate-100 text-slate-600'
+                                }`}>
+                                    {isAdmin ? 'ADMIN' : isEditor ? 'EDITOR' : 'USER'}
+                                </span>
                             </div>
                             <Settings size={17} className="text-slate-400" />
                         </div>
@@ -205,6 +293,7 @@ export default function AdminLayout({
                                 <Bell size={18} />
                                 <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-rose-500" />
                             </button>
+                             
                             <div className="relative">
                                 <select
                                     value={locale}
@@ -221,11 +310,25 @@ export default function AdminLayout({
                                         </option>
                                     ))}
                                 </select>
+
+                                
                                 <ChevronDown
                                     size={14}
                                     className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2"
                                 />
+
+                              
                             </div>
+
+
+                             <button
+                                    onClick={logout}
+                                    disabled={processing}
+                                    className="flex items-center gap-2 rounded-xl border border-red-200 px-3 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50 disabled:opacity-50"
+                                >
+                                    <LogOut size={17} />
+                                 
+                                </button>
 
                         </div>
                     </header>
