@@ -1,11 +1,12 @@
 
-import { Head } from '@inertiajs/react';
+import { Head,router } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import {
     Search, BookOpen, Languages, FileText, ArrowRight,
     Radio, Network, Wifi, Globe2, ShieldCheck,
     ChevronRight, ExternalLink, Clock3, Menu, X,
 } from 'lucide-react';
+
 
 const stats = [
     { label: 'Терминов в базе', value: '2 480', icon: BookOpen },
@@ -143,6 +144,18 @@ export default function Home() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
+
+    const handleSearch = (event) => {
+        event.preventDefault();
+
+        if (!query.trim()) return;
+
+        router.get('/search', {
+            search: query.trim(),
+        });
+
+    };
+
     return (
         <>
             <Head title="Терминологический портал — Поиск определений" />
@@ -220,14 +233,22 @@ export default function Home() {
                                     радиочастотного спектра, телекоммуникаций и стандартов ITU.
                                 </p>
 
-                                <div className="mx-auto mt-9 flex max-w-2xl items-center gap-3 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-200/60">
+
+
+                                <form
+                                    onSubmit={handleSearch}
+                                    className="mx-auto mt-9 flex max-w-2xl items-center gap-3 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-200/60"
+                                >
                                     <Search className="ml-3 shrink-0 text-slate-400" size={22} />
+
                                     <input
+                                        type="text"
                                         value={query}
                                         onChange={(event) => setQuery(event.target.value)}
                                         placeholder="Введите термин, определение или аббревиатуру..."
                                         className="min-w-0 flex-1 border-0 bg-transparent py-3 text-sm outline-none focus:ring-0 sm:text-base"
                                     />
+
                                     {query && (
                                         <button
                                             type="button"
@@ -237,7 +258,7 @@ export default function Home() {
                                             Очистить
                                         </button>
                                     )}
-                                </div>
+                                </form>
 
                                 <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm">
                                     <span className="text-slate-400">Популярные запросы:</span>
@@ -245,7 +266,14 @@ export default function Home() {
                                         <button
                                             type="button"
                                             key={term}
-                                            onClick={() => setQuery(term)}
+                                            onClick={() => {
+                                                if (!term.trim()) return;
+                                                    setQuery(term.trim());
+                                                    router.get('/search', {
+                                                        search: term.trim(),
+                                                    });
+
+                                            }}
                                             className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-slate-600 transition hover:border-blue-200 hover:text-blue-700"
                                         >
                                             {term}
@@ -342,16 +370,7 @@ export default function Home() {
                                         ))}
                                     </select>
 
-                                    <select
-                                        value={language}
-                                        onChange={(event) => setLanguage(event.target.value)}
-                                        className="rounded-lg border-slate-200 bg-white text-sm text-slate-700 focus:border-blue-500 focus:ring-blue-500"
-                                    >
-                                        <option>Все языки</option>
-                                        <option>Русский</option>
-                                        <option>English</option>
-                                        <option>O‘zbekcha</option>
-                                    </select>
+                                   
                                 </div>
                             </div>
 
@@ -407,7 +426,7 @@ export default function Home() {
                                     <Search className="mx-auto text-slate-300" size={36} />
                                     <h3 className="mt-3 font-semibold text-slate-800">Термины не найдены</h3>
                                     <p className="mt-1 text-sm text-slate-500">
-                                        Попробуйте изменить запрос или фильтры.
+                                        Попробуйте изменить запрос или фильтры. 
                                     </p>
                                     <button
                                         type="button"

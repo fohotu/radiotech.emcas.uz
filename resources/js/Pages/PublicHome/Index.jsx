@@ -1,6 +1,7 @@
 
 import React, { useMemo, useState } from 'react';
-import { Head, router } from '@inertiajs/react';
+import { Head, router,usePage } from '@inertiajs/react';
+
 
 import PublicLayout from '@/Layouts/PublicLayout';
 
@@ -23,8 +24,10 @@ export default function Index({
     const [language, setLanguage] = useState('Все языки');
     const [selectedTerm, setSelectedTerm] = useState(null);
 
+    
+    const { props } = usePage();
+    const t = props.translations;
 
-   
 
     // Поиск выполняется на сервере, поскольку используется пагинация.
     const handleSearch1 = (value = query) => {
@@ -60,6 +63,7 @@ export default function Index({
         router.get('/search', {
             search: searchQuery.trim(),
         });
+        
     };
 
     const handleCategoryChange = (value) => {
@@ -124,6 +128,7 @@ export default function Index({
                 setQuery={setQuery}
                 onSearch={handleSearch}
                 popularQuery={popularQuery}
+                t={t}
             />
 
             {/* Statistics */}

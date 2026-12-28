@@ -23,9 +23,13 @@ use Illuminate\Support\Facades\Auth;
 
 use Symfony\Component\Yaml\Yaml;
 
+/*
 Route::get('/', function () {
     return Inertia::render('Home');
+   
 })->name('home');
+*/
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 /**TEST */
 
@@ -81,6 +85,8 @@ Route::get('/orders/archive/test', function () {
 
 Route::post('/locale', [LocaleController::class, 'update'])
     ->name('locale.switch');
+Route::post('/locale-public', [LocaleController::class, 'updatePublic'])
+    ->name('locale-public.switch');
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 

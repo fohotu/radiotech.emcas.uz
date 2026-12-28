@@ -11,7 +11,8 @@ export default function PublicLayout({ children }) {
 
     const [mobileMenu, setMobileMenu] = useState(false);
 
-    const { locale } = usePage().props;
+    const { locale,translations } = usePage().props;
+
    // const [locale, setLocale] = useState('uz');
 
     const languages = [
@@ -21,18 +22,20 @@ export default function PublicLayout({ children }) {
     ];
 
     const changeLocale = (language) => {
-        router.post(route('locale.switch'), {
+        router.post(route('locale-public.switch'), {
             locale: language,
         }, {
             preserveScroll: true,
         });
     };
 
+   
+
     const navigation = [
-        { title: 'Поиск терминов', href: '/search' },
-        { title: 'Технологии', href: '/technologies' },
-        { title: 'Словарь', href: '/dictionaries' },
-        { title: 'О системе', href: '/about' },
+        { title: translations?.navigation?.search, href: '/search' },
+        { title: translations?.navigation?.technologies, href: '/technologies' },
+        { title: translations?.navigation?.dictionaries, href: '/dictionaries' },
+        { title:  translations?.navigation?.about, href: '/about' },
     ];
 
     return (

@@ -205,5 +205,36 @@ return [
     'confirm_delete_user' => 'Are you sure you want to delete user :name?',
     'confirm_delete_user_description' => 'This action cannot be undone.',
     
-
+    'search' => [
+        'badge' => 'Unified terminology database',
+        'title' => 'Find the term you need.',
+        'subtitle' => 'Explore its meaning.',
+        'description' => 'Terms and definitions in radio communications, radio frequency spectrum, telecommunications, and ITU standards.',
+        'placeholder' => 'Enter a term, definition, or abbreviation...',
+        'clear' => 'Clear',
+        'popular' => 'Popular searches:',
+        'popular_queries' => [
+            'radio_spectrum' => 'Radio frequency spectrum',
+            'frequency_band' => 'Frequency band',
+            'itu' => 'ITU',
+        ],
+    ],
+    'logo_description' => 'Terminology system',
+    'navigation' => [
+        'search' => 'Search terms',
+        'technologies' => 'Technologies',
+        'dictionaries' => 'Dictionary',
+        'about' => 'About the system',
+    ],
+    'auth' => [
+        'login' => 'Log in',
+    ],
+    'mobile_menu' => [
+        'open' => 'Open menu',
+        'close' => 'Close menu',
+    ],
+    'footer' => [
+        'description' => 'terminology system',
+        'topics' => 'Radio communication · Radio frequency spectrum · ITU',
+    ],
 ];

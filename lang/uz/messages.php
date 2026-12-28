@@ -209,5 +209,37 @@ return [
     'confirm_delete_user' => ':name foydalanuvchisini o‘chirishga ishonchingiz komilmi?',
     'confirm_delete_user_description' => 'Bu amalni bekor qilib bo‘lmaydi.',
 
+    'search' => [
+        'badge' => 'Yagona terminlar bazasi',
+        'title' => 'Kerakli terminni toping.',
+        'subtitle' => 'Uning ma’nosini o‘rganing.',
+        'description' => 'Radioaloqa, radiochastota spektri, telekommunikatsiyalar va ITU standartlari sohasidagi terminlar va ta’riflar.',
+        'placeholder' => 'Termin, ta’rif yoki qisqartmani kiriting...',
+        'clear' => 'Tozalash',
+        'popular' => 'Ommabop qidiruvlar:',
+        'popular_queries' => [
+            'radio_spectrum' => 'Radiochastota spektri',
+            'frequency_band' => 'Chastotalar polosasi',
+            'itu' => 'ITU',
+        ],
+    ],
+    'logo_description' => 'Terminologik tizim',
+    'navigation' => [
+        'search' => 'Terminlarni qidirish',
+        'technologies' => 'Texnologiyalar',
+        'dictionaries' => 'Lug‘at',
+        'about' => 'Tizim haqida',
+    ],
+    'auth' => [
+        'login' => 'Kirish',
+    ],
+    'mobile_menu' => [
+        'open' => 'Menyuni ochish',
+        'close' => 'Menyuni yopish',
+    ],
+    'footer' => [
+        'description' => 'terminologik tizim',
+        'topics' => 'Radioaloqa · Radiochastota spektri · ITU',
+    ],
 
 ];

@@ -12,13 +12,11 @@ class SetLocale
     public function handle(Request $request, Closure $next): Response
     {
         $locale = session('locale', config('app.locale'));
-
         if (!in_array($locale, ['uz', 'ru', 'en'], true)) {
             $locale = config('app.fallback_locale');
         }
-
         App::setLocale($locale);
-
         return $next($request);
     }
+
 }

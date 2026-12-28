@@ -6,7 +6,8 @@ export default function SearchSection({
     query,
     setQuery,
     onSearch,
-    popularQuery
+    popularQuery,
+    t
 }) {
     const popularQueries = [
         'Радиочастотный спектр',
@@ -26,7 +27,8 @@ export default function SearchSection({
                 <div className="mx-auto max-w-3xl text-center">
                     <div className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-700">
                         <span className="h-2 w-2 rounded-full bg-blue-600" />
-                        Единая база терминов
+                        {t?.search?.badge}
+                        
                     </div>
 
                     <h1 className="mt-6 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl">
@@ -56,7 +58,13 @@ export default function SearchSection({
                                     type="text"
                                     value={query}
                                     onChange={(event) => setQuery(event.target.value)}
-                                    placeholder="Введите термин, определение или аббревиатуру..."
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Enter') {
+                                            e.preventDefault();
+                                            onSearch(e);
+                                        }
+                                    }}
+                                    placeholder="1Введите термин, определение или аббревиатуру..."
                                     className="min-w-0 flex-1 border-0 bg-transparent py-3 text-sm outline-none focus:ring-0 sm:text-base"
                                 />
                                 {query && (

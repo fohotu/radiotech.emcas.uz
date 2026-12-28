@@ -21,26 +21,20 @@ export default function AdminLayout({
 
    
     const { url, props } = usePage();
+    //const t = props.translations;
+
+  //  const [t, setT] = useState(props.translations);
+  //  const [locale, setLocale] = useState(props.locale ?? 'ru');
+
+
     const t = props.translations;
+    const locale = props.locale ?? 'ru';
 
     const { post, processing } = useForm();
 
     const logout = () => {
         post(route('logout'));
     };
-
-
-    const menu1 = [
-    { label: t.dashboard, href: '/admin', icon: LayoutDashboard },
-    { label: t.terms, href: '/admin/terms', icon: BookOpen },
-    { label: t.technologies, href: '/admin/technologies', icon: Cpu },
-    { label: t.users, href: '/admin/users', icon: Users },
-    { label: t.statistics, href: '/admin/statistics', icon: ChartNoAxesCombined },
-    { label:t.settings, href: '/admin/settings', icon: Settings },
-];
-
-
-
 
     
     const [mobileOpen, setMobileOpen] = useState(false);
@@ -124,15 +118,15 @@ export default function AdminLayout({
 
     const changeLanguage = async (language) => {
         try {
-            const response = await axios.post('/admin/users/language', {
+            const response = await axios.post('/locale', {
                 language:language.toLowerCase(),
+                locale:language.toLowerCase(),
             });
 
+
             if (response.data.success) {
-                setLocale(language)
-                // после изменения перезагрузить Inertia props
                 router.reload({
-                    only: ['auth', 'main_menu','translations'],
+                    only: ['auth', 'main_menu','translations','locale'],
                 });
             }
         } catch (error) {
@@ -140,7 +134,7 @@ export default function AdminLayout({
         }
     };
 
-    const [locale, setLocale] = useState('ru');
+   
 
     return (
         <>
@@ -298,7 +292,6 @@ export default function AdminLayout({
                                 <select
                                     value={locale}
                                     onChange={(e) =>{
-                                            setLocale(e.target.value)
                                             changeLanguage(e.target.value)
                                         } 
                                     }
